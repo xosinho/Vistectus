@@ -96,6 +96,14 @@ window.HUNTER_DOCUMENTS = [
   },
 
   {
+    title: "A. S. — Pages from a Chronicle (copy)",
+    type: "Diaries",
+    when: "1925 – 1952",
+    description: "Four handwritten pages from the chronicle of Ahanu Swiftwind: the coin taken in Red Hook, where it was hidden, what Samuel said about closing the door, and the words he spent his life finding.",
+    file: "assets/resources/Documents/DeadHand_Ahanu_Chronicle_Pages.html"
+  },
+
+  {
     title: "Grimani — Letter to the Seat",
     type: "Letters",
     when: "",
