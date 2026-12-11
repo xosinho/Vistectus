@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!-- Template for every Vampire: The Dark Ages chronicle made with the World Builder,
+     served at /vtda/<world>/<chronicle>/grid/ by the router (/router.js on
+     /404.html) with {{WORLD_ID}} {{WORLD_NAME}} {{CHRONICLE_ID}}
+     {{CHRONICLE_NAME}} filled in (HTML-escaped). -->
+<html lang="en">
+<head>
+  <script>document.documentElement.classList.add("gate-pending", "gate-all")</script>
+  <style>html.gate-pending main, html.gate-pending.gate-all body > *:not(.gate-box) { visibility: hidden !important; }</style>
+<meta charset="UTF-8">
+<title>Grid Map · {{CHRONICLE_NAME}} · VisTectus</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/art/logo.png" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- The world's colours, then the shared Grid Map's full-screen styling,
+     which takes its colours from them. -->
+<link rel="stylesheet" href="../../../_world/world.css?v=202612111538">
+<link rel="stylesheet" href="../../world.css?v=202612111538">
+<link rel="stylesheet" href="../../../../shared/grid/grid-map.css?v=202612111538">
+</head>
+<!-- The Grid Map: a layout with a 5-foot grid (100 pixels per square)
+     and tokens for the coterie, NPCs and vehicles. Drawn by the shared
+     script (shared/grid/grid-map.js); what it shows comes from the
+     database (shared/grid/setup.sql). -->
+<body data-chronicle="{{CHRONICLE_ID}}" data-chronicle-name="{{CHRONICLE_NAME}}" data-world="{{WORLD_ID}}" data-world-name="{{WORLD_NAME}}"
+      data-dm-label="Storyteller" data-party-label="coterie" data-system-label="Vampire: The Dark Ages"
+      data-players="VAMPIRE_PLAYERS" data-npcs="VAMPIRE_NPCS" data-site="../">
+
+<nav class="crumbs" id="crumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="../../../../index.html">VisTectus</a></li>
+    <li><a href="../../../index.html">Vampire</a></li>
+    <li><a href="../../index.html">{{WORLD_NAME}}</a></li>
+    <li><a href="../index.html">{{CHRONICLE_NAME}}</a></li>
+    <li><a href="../resources.html">Resources</a></li>
+    <li aria-current="page">Grid Map</li>
+  </ol>
+</nav>
+<noscript><p style="padding:16px;">The Grid Map needs JavaScript.</p></noscript>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js" integrity="sha384-BWcjm9OdFth9TbhCxZPdm+gAOUMAzQy9nmTs12ioXdCcbVnJaPMn+fMUoQCLt60R" crossorigin="anonymous"></script>
+<script src="../../../../builders/config.js?v=202612111538"></script>
+<script src="../../../../gate.js?v=202612111538" data-chronicle="{{CHRONICLE_ID}}"></script>
+<script src="../../../../content.js?v=202612111538"></script>
+<script src="../../../../shared/grid/grid-map.js?v=202612111538"></script>
+</body>
+</html>

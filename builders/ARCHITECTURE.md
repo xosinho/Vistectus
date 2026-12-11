@@ -74,6 +74,7 @@ Shared by every system, in `/shared/`:
 |---|---|
 | `/shared/resources-list.js` | the Resources page's reference list (`data-list`, `data-unit` on its script tag) |
 | `/shared/locations/real-map.js`, `real-map.css` | Locations on a real-world street map (the Dead Hand, the Crown of Ice and Bone): chronicle, centre, zoom and wording from `<body>`, reference landmarks from a JSON block |
+| `/shared/grid/grid-map.js`, `grid-map.css`, `setup.sql` | The Grid Map (`<chronicle>/grid/`, every system): an uploaded layout under a 5-foot grid (100 px per square) with tokens for the players, NPCs shown to them, unnamed NPCs and vehicles. Table `grid_maps` and private bucket `grid-maps`; the Storyteller/DM edits, members see the maps shown to them, refreshed every few seconds. Wording and the players/NPCs globals from `<body>` |
 
 Each system's own shared code (sheets, rosters, viewers, boards, the
 Storyteller page or DM Screen) is in `/htr/assets/`, `/vtda/assets/` and
