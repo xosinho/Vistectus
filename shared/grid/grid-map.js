@@ -485,16 +485,39 @@
 
   function wireStage() {
     var pts = {}, g = null;
+    // The wheel: a mouse wheel zooms at the pointer; a trackpad's
+    // two-finger swipe moves the map and its pinch zooms (the browser
+    // sends a pinch as Ctrl + wheel); Shift + wheel moves it sideways.
     stage.addEventListener("wheel", function (e) {
       if (!current()) return;
       e.preventDefault();
-      zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * (e.deltaMode === 1 ? 0.05 : 0.0015)));
+      var unit = e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? stage.clientHeight : 1;
+      var dx = e.deltaX * unit, dy = e.deltaY * unit;
+      if (e.ctrlKey || e.metaKey) { zoomAt(e.clientX, e.clientY, Math.exp(-dy * 0.01)); return; }
+      if (e.shiftKey && !dx) { dx = dy; dy = 0; }
+      var swipe = e.shiftKey || dx !== 0 || (e.deltaMode === 0 && Math.abs(dy) < 40 && !Number.isInteger(dy));
+      if (swipe) { S.view.x -= dx; S.view.y -= dy; applyView(); return; }
+      zoomAt(e.clientX, e.clientY, Math.exp(-dy * 0.0015));
     }, { passive: false });
+
+    // Space held: drag the map from anywhere, tokens included.
+    var space = false;
+    document.addEventListener("keydown", function (e) {
+      if (e.code !== "Space" || !modal.hidden || /INPUT|TEXTAREA|SELECT|BUTTON/.test((e.target && e.target.tagName) || "")) return;
+      e.preventDefault();
+      if (!space) { space = true; stage.classList.add("is-space"); }
+    });
+    document.addEventListener("keyup", function (e) { if (e.code === "Space") { space = false; stage.classList.remove("is-space"); } });
+    window.addEventListener("blur", function () { space = false; stage.classList.remove("is-space"); });
+    // Right- or middle-button drags move the map: no menu, no autoscroll.
+    stage.addEventListener("contextmenu", function (e) { if (current()) e.preventDefault(); });
+    stage.addEventListener("mousedown", function (e) { if (e.button === 1) e.preventDefault(); });
 
     stage.addEventListener("pointerdown", function (e) {
       if (e.target.closest(".gm-hud") || e.target.closest(".gm-empty")) return;
       if (!current()) return;
-      if (e.pointerType === "mouse" && e.button !== 0) return;
+      var grabMap = space || (e.pointerType === "mouse" && e.button !== 0);
+      if (e.pointerType === "mouse" && e.button > 2) return;
       pts[e.pointerId] = { x: e.clientX, y: e.clientY };
       try { stage.setPointerCapture(e.pointerId); } catch (x) { /* */ }
       var ids = Object.keys(pts);
@@ -506,7 +529,7 @@
         return;
       }
       if (ids.length > 2) return;
-      var tokEl = e.target.closest(".gm-token");
+      var tokEl = grabMap ? null : e.target.closest(".gm-token");
       if (tokEl && S.isST) {
         var t = tokenById(current(), tokEl.getAttribute("data-id"));
         if (!t) return;
@@ -516,7 +539,7 @@
         tokEl.classList.add("is-dragging");
         return;
       }
-      g = { type: "pan", sx: e.clientX, sy: e.clientY, vx: S.view.x, vy: S.view.y, moved: false, tok: tokEl ? tokEl.getAttribute("data-id") : null };
+      g = { type: "pan", sx: e.clientX, sy: e.clientY, vx: S.view.x, vy: S.view.y, moved: false, quiet: grabMap, tok: tokEl ? tokEl.getAttribute("data-id") : null };
       stage.classList.add("is-panning");
     });
 
@@ -555,7 +578,7 @@
       if (g.type === "token") endToken(g, e.type === "pointercancel");
       else if (g.type === "pan") {
         stage.classList.remove("is-panning");
-        if (!g.moved) {
+        if (!g.moved && !g.quiet) {
           if (g.tok) select(g.tok);
           else if (S.sel) select(null);
         }
@@ -582,10 +605,21 @@
     renderPanel();
   }
 
+  var PAN_KEYS = { ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1], a: [1, 0], d: [-1, 0], w: [0, 1], s: [0, -1] };
   function onKey(e) {
-    if (!S.isST || !S.sel || !modal.hidden) return;
+    if (!modal.hidden) return;
     var tag = (e.target && e.target.tagName) || "";
     if (/INPUT|TEXTAREA|SELECT/.test(tag) || (e.target && e.target.isContentEditable)) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    // Without a chosen token, the arrow keys (and W A S D) move the map.
+    var pk = PAN_KEYS[e.key.length === 1 ? e.key.toLowerCase() : e.key];
+    if (pk && current() && !(S.isST && S.sel && /^Arrow/.test(e.key))) {
+      var step = e.shiftKey ? 400 : 120;
+      e.preventDefault();
+      S.view.x += pk[0] * step; S.view.y += pk[1] * step; applyView();
+      return;
+    }
+    if (!S.isST || !S.sel) return;
     var m = current(), t = tokenById(m, S.sel); if (!t) return;
     var d = dims(t), moved = false;
     if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); removeToken(t.id); return; }
@@ -687,6 +721,7 @@
   function colourOptions(sel) {
     return Object.keys(COLOURS).map(function (k) { return '<option value="' + k + '"' + (k === sel ? " selected" : "") + ">" + k.charAt(0).toUpperCase() + k.slice(1) + "</option>"; }).join("");
   }
+  var MOVE_HINT = '<p class="gm-note">Moving the map: drag it, or hold Space (or the right mouse button) and drag from anywhere, tokens included. Arrow keys or W A S D move it too; on a trackpad, swipe with two fingers. Zoom with the mouse wheel, a pinch, or the buttons; Fit brings the whole map back.</p>';
   var pending = { npcSize: "medium", npcSide: "neutral", genName: "", genCount: 1, genSize: "medium", genSide: "hostile", vehColour: "black", vehName: "", npcQuery: "" };
 
   function renderPanel() {
@@ -724,8 +759,8 @@
       h += addHtml(m);
     }
     if (m) h += onMapHtml(m);
-    if (!S.isST && m) h += '<section class="gm-sec"><p class="gm-note">This map follows the ' + esc(DM) + ": it updates by itself while the page is open. Drag to look around; scroll or pinch to zoom.</p></section>";
-    if (S.isST && m) h += '<section class="gm-sec"><p class="gm-note">Drag a token to move it; it snaps to the squares. With a token chosen: arrow keys move it a square, R turns a vehicle, Delete takes it off. Changes save by themselves.</p></section>';
+    if (!S.isST && m) h += '<section class="gm-sec"><p class="gm-note">This map follows the ' + esc(DM) + ": it updates by itself while the page is open.</p>" + MOVE_HINT + "</section>";
+    if (S.isST && m) h += '<section class="gm-sec"><p class="gm-note">Drag a token to move it; it snaps to the squares. With a token chosen: arrow keys move it a square, R turns a vehicle, Delete takes it off. Changes save by themselves.</p>' + MOVE_HINT + '</section>';
 
     var keepScroll = panel.scrollTop;
     var focusId = document.activeElement && panel.contains(document.activeElement) ? document.activeElement.id : "";

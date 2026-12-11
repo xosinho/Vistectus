@@ -43,6 +43,8 @@ button,input,select{font:inherit;color:inherit;}
 #gm-stage{flex:1;min-width:0;position:relative;overflow:hidden;touch-action:none;cursor:grab;
   background:radial-gradient(ellipse at 30% 20%, var(--gm-panel) 0%, var(--gm-sunken) 70%);}
 #gm-stage.is-panning{cursor:grabbing;}
+#gm-stage.is-space,#gm-stage.is-space .gm-token{cursor:grab;}
+#gm-stage.is-space.is-panning,#gm-stage.is-space.is-panning .gm-token{cursor:grabbing;}
 #gm-world{position:absolute;left:0;top:0;transform-origin:0 0;display:none;box-shadow:0 0 0 2px rgba(0,0,0,.6),0 10px 40px rgba(0,0,0,.6);background:#1b1b1b;}
 #gm-world.is-on{display:block;}
 #gm-img{position:absolute;left:0;top:0;display:block;max-width:none;user-select:none;-webkit-user-drag:none;pointer-events:none;}
