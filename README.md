@@ -49,6 +49,10 @@ private/                         on your computer only (see above)
 - After changing any script or stylesheet, run `python tools/set-version.py`
   from this folder: every page then carries the same new `?v=` marker,
   so browsers fetch the new copies.
-- Card pictures are 16:9, portraits 3:4.
+- Card pictures are 16:9, portraits 3:4. Keep them small: see
+  "Picture sizes" in art/README.txt.
+- Small text that uses a world's accent colour reads `--accent-text`,
+  not `--accent`. A world whose accent is dark (Hunter's dried blood,
+  Vampire's wine) sets a lighter `--accent-text` in its world.css.
 - Test pages through a local web server (pictures set with `--art` and
   `--hero` need one); opening files from disk does not work.

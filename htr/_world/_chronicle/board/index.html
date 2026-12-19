@@ -6,15 +6,17 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Case Board &middot; {{CHRONICLE_NAME}} &middot; VisTectus</title>
+  <meta name="description" content="The investigation board for {{CHRONICLE_NAME}} on VisTectus (members only).">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/art/logo.png" type="image/png">
+<link rel="apple-touch-icon" href="/art/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=EB+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
 <!-- The Hunter default world look and the world's own (for the members'
      gate box), then the board's own cork-and-string styling. -->
-<link rel="stylesheet" href="../../../_world/world.css?v=202612111649">
-<link rel="stylesheet" href="../../world.css?v=202612111649">
-<link rel="stylesheet" href="../../../assets/case-board/case-board.css?v=202612111649">
+<link rel="stylesheet" href="../../../_world/world.css?v=202612191230">
+<link rel="stylesheet" href="../../world.css?v=202612191230">
+<link rel="stylesheet" href="../../../assets/case-board/case-board.css?v=202612191230">
 </head>
 <!-- The case board of a Builder-made Hunter chronicle. Drawn and run by
      htr/assets/case-board/case-board.js; case files are kept online in
@@ -61,11 +63,11 @@
       <p class="hint">Build a lead, then drag it onto the board. Drag from a card's red pin to link two leads.</p>
       <div class="type-tabs" id="typeTabs"></div>
       <div id="formStandard">
-        <input id="inpName" placeholder="Name…" maxlength="60"/>
-        <textarea id="inpNote" placeholder="Notes (optional)…" maxlength="480" rows="3"></textarea>
+        <input id="inpName" aria-label="Name" placeholder="Name…" maxlength="60"/>
+        <textarea id="inpNote" aria-label="Notes" placeholder="Notes (optional)…" maxlength="480" rows="3"></textarea>
       </div>
       <div id="formComment" style="display:none">
-        <textarea id="inpCommentText" placeholder="Write your note…" maxlength="600" rows="4"></textarea>
+        <textarea id="inpCommentText" aria-label="Note" placeholder="Write your note…" maxlength="600" rows="4"></textarea>
       </div>
       <div id="formPicker" style="display:none">
         <p class="hint" id="pickerHint" style="margin:0 0 8px"></p>
@@ -84,7 +86,7 @@
   </div>
 </div>
 <div id="modalRoot"></div>
-<input type="file" id="photoUploadInput" accept="image/*" style="display:none">
+<input type="file" id="photoUploadInput" aria-label="Upload a photo" accept="image/*" style="display:none">
 <div id="toast" class="toast" role="status" aria-live="polite" style="display:none"></div>
 <div id="loadingOverlay" class="loading-overlay" style="display:none">
   <div class="spinner"></div>
@@ -95,9 +97,9 @@
      from the database (merged by the board through ChronicleContent). -->
 <script>window.HUNTER_NPCS = []; window.HUNTER_MAPS = []; window.HUNTER_DOCUMENTS = [];</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js" integrity="sha384-BWcjm9OdFth9TbhCxZPdm+gAOUMAzQy9nmTs12ioXdCcbVnJaPMn+fMUoQCLt60R" crossorigin="anonymous"></script>
-<script src="../../../../builders/config.js?v=202612111649"></script>
-<script src="../../../../gate.js?v=202612111649" data-chronicle="{{CHRONICLE_ID}}"></script>
-<script src="../../../../content.js?v=202612111649"></script>
-<script src="../../../assets/case-board/case-board.js?v=202612111649"></script>
+<script src="../../../../builders/config.js?v=202612191230"></script>
+<script src="../../../../gate.js?v=202612191230" data-chronicle="{{CHRONICLE_ID}}"></script>
+<script src="../../../../content.js?v=202612191230"></script>
+<script src="../../../assets/case-board/case-board.js?v=202612191230"></script>
 </body>
 </html>

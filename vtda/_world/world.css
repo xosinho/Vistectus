@@ -4,6 +4,7 @@
 :root {
   --accent:     #b03a55;
   --accent-ink: #f7ecef;
+  --accent-text: #e0758c;  /* the wine accent as small text: 6:1 */
 
   --bg:         #0e0a15;
   --bg-raised:  #191222;

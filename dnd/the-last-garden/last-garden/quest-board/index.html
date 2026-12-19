@@ -9,11 +9,19 @@
   <meta name="description" content="The party&rsquo;s quest board: the people, places, handouts and leads of the campaign, nailed up and tied together with twine.">
   <meta name="robots" content="noindex">
   <link rel="icon" href="/art/logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="/art/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VisTectus">
+  <meta property="og:description" content="The party&rsquo;s quest board: the people, places, handouts and leads of the campaign, nailed up and tied together with twine.">
+  <meta property="og:title" content="Quest Board · Last Garden · VisTectus">
+  <meta property="og:url" content="https://vistectus.com/dnd/the-last-garden/last-garden/quest-board/index.html">
+  <meta property="og:image" content="https://vistectus.com/dnd/shrouded/art/Shrouded%20Card%20and%20Hero.jpeg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=DM+Mono:wght@400;500&family=EB+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap">
-  <link rel="stylesheet" href="../../world.css?v=202612111649">
-  <link rel="stylesheet" href="../../../assets/quest-board/quest-board.css?v=202612111649">
+  <link rel="stylesheet" href="../../world.css?v=202612191230">
+  <link rel="stylesheet" href="../../../assets/quest-board/quest-board.css?v=202612191230">
 </head>
 <!-- The Quest Board. The markup is here; the script and styles are shared
      by every campaign (dnd/assets/quest-board/). The campaign id below is
@@ -81,7 +89,7 @@
   </div>
 </div>
 <div id="modalRoot"></div>
-<input type="file" id="photoUploadInput" accept="image/*" style="display:none">
+<input type="file" id="photoUploadInput" aria-label="Upload a photo" accept="image/*" style="display:none">
 <div id="toast" class="toast" role="status" aria-live="polite" style="display:none"></div>
 <div id="loadingOverlay" class="loading-overlay" style="display:none">
   <div class="spinner"></div>
@@ -90,12 +98,12 @@
 
 <!-- The campaign's NPCs, Maps and Handouts, for the Person / Place /
      Handout pickers (entries the DM has hidden are left out). -->
-<script src="../assets/data/npcs.js?v=202612111649"></script>
-<script src="../assets/data/maps.js?v=202612111649"></script>
-<script src="../assets/data/documents.js?v=202612111649"></script>
+<script src="../assets/data/npcs.js?v=202612191230"></script>
+<script src="../assets/data/maps.js?v=202612191230"></script>
+<script src="../assets/data/documents.js?v=202612191230"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js" integrity="sha384-BWcjm9OdFth9TbhCxZPdm+gAOUMAzQy9nmTs12ioXdCcbVnJaPMn+fMUoQCLt60R" crossorigin="anonymous"></script>
-<script src="../../../../builders/config.js?v=202612111649"></script>
-<script src="../../../../gate.js?v=202612111649" data-chronicle="the-last-garden-campaign-one" data-unit="campaign" data-dm-label="Dungeon Master"></script>
-<script src="../../../assets/quest-board/quest-board.js?v=202612111649"></script>
+<script src="../../../../builders/config.js?v=202612191230"></script>
+<script src="../../../../gate.js?v=202612191230" data-chronicle="the-last-garden-campaign-one" data-unit="campaign" data-dm-label="Dungeon Master"></script>
+<script src="../../../assets/quest-board/quest-board.js?v=202612191230"></script>
 </body>
 </html>

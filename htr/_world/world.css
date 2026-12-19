@@ -1,7 +1,7 @@
 /* The default colours of a Builder-made Hunter world. A world in the
    site's files has its own world.css, loaded after this one. */
 
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=EB+Garamond:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=EB+Garamond:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap");
 
 /* ===================================================================
    BROOKLYN CHRONICLES — flavour for this world only.
@@ -19,11 +19,14 @@
   --accent:      #9e2b25;
   --accent-soft: #7c211c;
   --accent-ink:  #f3ece0;
+  /* Dried blood is too dark to read as small text on these surfaces;
+     links and kickers use this lighter tint instead (6:1). */
+  --accent-text: #e07a72;
 
   /* Bone rather than paper white. */
   --ink:         #e9e3d6;
   --ink-soft:    #b3ab99;
-  --ink-dim:     #776f60;
+  --ink-dim:     #938b7a;   /* 5:1 on cards, was #776f60 (3.6:1) */
 
   /* Indigo surfaces, pulled a few degrees towards cold blue. */
   --bg:          #0b0c14;

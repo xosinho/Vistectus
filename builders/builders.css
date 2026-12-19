@@ -139,8 +139,8 @@
   font-family: var(--font-mono); font-size: .62rem; letter-spacing: .08em; text-transform: uppercase;
   padding: .12rem .4rem; border: 1px solid var(--line); color: var(--ink-soft); text-decoration: none;
 }
-a.wb-tag:hover { color: var(--accent); border-color: var(--accent); }
-.wb-tag--hidden { border-style: dashed; color: var(--accent); border-color: var(--accent-soft); }
+a.wb-tag:hover { color: var(--accent-text, var(--accent)); border-color: var(--accent); }
+.wb-tag--hidden { border-style: dashed; color: var(--accent-text, var(--accent)); border-color: var(--accent-soft); }
 .wb-tag--todo { color: #e3c27a; border-color: #8a7234; }
 .wb-editor { border: 1px solid var(--accent-soft); background: #120f24; padding: 1.1rem 1.2rem 1.3rem; border-radius: var(--radius); }
 .wb-editor__title { font-family: var(--font-display); font-size: 1rem; margin: 0 0 .9rem; text-transform: uppercase; letter-spacing: .08em; }
@@ -167,10 +167,10 @@ a.wb-tag:hover { color: var(--accent); border-color: var(--accent); }
 .wb-stat h5 { margin: 0 0 .35rem; font-family: var(--font-display); font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-soft); }
 .wb-stat ul { margin: 0; padding: 0; list-style: none; font-size: .9rem; display: grid; gap: .3rem; }
 .wb-stat .who { font-weight: 700; }
-.wb-stat .sep { color: var(--accent); padding: 0 .4em; }
+.wb-stat .sep { color: var(--accent-text, var(--accent)); padding: 0 .4em; }
 .wb-example__prose p { font-size: .93rem; color: #c9c4dd; margin: 0 0 .6rem; }
 details.wb-details { margin: .8rem 0 1.2rem; }
-details.wb-details summary { cursor: pointer; color: var(--accent); }
+details.wb-details summary { cursor: pointer; color: var(--accent-text, var(--accent)); }
 
 /* ---- player options ------------------------------------------------ */
 .wb-wiki { margin: 0 0 1rem; }

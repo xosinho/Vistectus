@@ -1,0 +1,8 @@
+# VisTectus. Members-only pages show a sign-in box to search engines,
+# so there is nothing useful to index behind them.
+User-agent: *
+Disallow: /builders/
+Disallow: /admin/
+Disallow: /private/
+
+Sitemap: https://vistectus.com/sitemap.xml

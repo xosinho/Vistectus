@@ -12,9 +12,22 @@ WHERE TO PUT A PICTURE
 Keep each picture next to the pages that use it. The only files that
 belong in this top folder are ones the whole site shares.
 
-logo.png is the site logo and the browser-tab icon: a 128 x 128 copy of
-"VisTectus Logo 1.jpg" (the full-size original, kept here). To change
-it, replace logo.png (keep it small and square); every page picks it up.
+logo.png is the site logo in the top bar: a 128 x 128 crop of just the
+"VT" monogram from "VisTectus Logo 1.jpg" (the full-size original, kept
+here), so it stays readable at 26 px. /favicon.ico (16/32/48 px) and
+art/apple-touch-icon.png (180 px) are the same crop. To change the logo,
+replace all three; every page picks them up.
+
+PICTURE SIZES (keep pages fast on phones)
+
+  hero / full-width art   1600 px wide at most, JPEG quality ~78
+  card art (16:9)         1100 px wide at most
+  portraits (3:4)         720 x 960 at most, quality ~80
+  faction / clan art      1100 px on the long side
+
+Most pictures should end up between 60 and 300 KB. The full-size
+originals of the pictures that were shrunk on 19 Dec 2026 are in git
+history (the commit before that change).
 
 
 HOW A PAGE USES A PICTURE

@@ -70,11 +70,11 @@
   font-family: var(--font-mono); font-size: .7rem; letter-spacing: .06em; text-transform: uppercase;
   padding: .3rem .6rem; background: transparent; color: var(--ink-soft); border: 1px solid var(--line);
 }
-.archive-toggle:hover { color: var(--accent); border-color: var(--accent); }
+.archive-toggle:hover { color: var(--accent-text, var(--accent)); border-color: var(--accent); }
 .archive-hidden {
   display: inline-block; margin-top: .3rem;
   font-family: var(--font-mono); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase;
-  color: var(--accent); border: 1px dashed var(--accent); padding: .1rem .4rem; align-self: flex-start;
+  color: var(--accent-text, var(--accent)); border: 1px dashed var(--accent); padding: .1rem .4rem; align-self: flex-start;
 }
 .archive-note {
   max-width: 72rem; margin: 1rem auto 0; padding: .6rem 1rem;

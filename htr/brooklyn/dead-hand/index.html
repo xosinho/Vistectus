@@ -7,10 +7,20 @@
   <meta name="description" content="The Dead Hand — a Hunter: The Reckoning chronicle run in Carroll Gardens and Red Hook, Brooklyn.">
 
   <link rel="icon" href="/art/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="apple-touch-icon" href="/art/apple-touch-icon.png">
+  <meta property="og:description" content="The Dead Hand — a Hunter: The Reckoning chronicle run in Carroll Gardens and Red Hook, Brooklyn.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VisTectus">
+  <meta property="og:title" content="The Dead Hand · VisTectus">
+  <meta property="og:url" content="https://vistectus.com/htr/brooklyn/dead-hand/index.html">
+  <meta property="og:image" content="https://vistectus.com/htr/brooklyn/art/Background%20HtR.jpg">
+  <meta name="twitter:card" content="summary_large_image">
 
   <!-- Three folders up to the hub stylesheet, one up for the world flavour. -->
-  <link rel="stylesheet" href="../../../style.css?v=202612111649">
-  <link rel="stylesheet" href="../world.css?v=202612111649">
+  <link rel="stylesheet" href="../../../style.css?v=202612191230">
+  <link rel="stylesheet" href="../world.css?v=202612191230">
 </head>
 
 <body data-page="home" data-title=""
@@ -72,7 +82,7 @@
     <div class="cards">
 
       <article class="card">
-        <a class="card-art" href="players.html"
+        <a class="card-art" aria-label="The cell" href="players.html"
            style="--art: url('/htr/brooklyn/dead-hand/art/Players%20Collage.jpg')"><span class="card-badge">7 hunters</span></a>
         <div class="card-body">
           <h3><a href="players.html">The cell</a></h3>
@@ -82,17 +92,17 @@
       </article>
 
       <article class="card">
-        <a class="card-art" href="npcs.html"
-           style="--art: url('/htr/brooklyn/dead-hand/art/NPC%27s%20collage.jpg')"><span class="card-badge">People</span></a>
+        <a class="card-art" aria-label="People" href="npcs.html"
+           style="--art: url('/htr/brooklyn/dead-hand/art/NPC%27s%20collage.jpg')"><span class="card-badge">Dossiers</span></a>
         <div class="card-body">
-          <h3><a href="npcs.html">People the Cell Has Encountered</a></h3>
-          <p class="meta">Dossiers</p>
+          <h3><a href="npcs.html">People</a></h3>
+          <p class="meta">NPCs</p>
           <p>Everyone the cell has crossed paths with so far.</p>
         </div>
       </article>
 
       <article class="card">
-          <a class="card-art" href="resources.html"
+          <a class="card-art" aria-label="Resources" href="resources.html"
             style="--art: url('/htr/brooklyn/art/Resources%20Art.jpg')"><span class="card-badge">Archive</span></a>
         <div class="card-body">
           <h3><a href="resources.html">Resources</a></h3>
@@ -135,6 +145,24 @@
         character does, you can play. The dice are simple. The choices are not.
       </p>
     </div>
+
+    <!-- Trailer (YouTube, privacy-enhanced mode). Plays from vistectus.com
+         or a local web server; YouTube refuses to play it from file://. -->
+    <div id="trailer" style="max-width: 960px; margin: 2.5rem auto 0;">
+      <div style="position: relative; aspect-ratio: 16 / 9; border: 1px solid var(--line); background: #000; overflow: hidden;">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/RqLIJ5T_p_4?rel=0"
+          title="The Dead Hand &mdash; trailer"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+          style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;"></iframe>
+      </div>
+      <p class="meta" style="text-align: center; margin-top: .75rem;">
+        <a href="https://youtu.be/RqLIJ5T_p_4" target="_blank" rel="noopener">Watch the trailer on YouTube</a>
+      </p>
+    </div>
   </section>
 
 </main>
@@ -148,6 +176,6 @@
     </p>
   </div>
 </footer>
-<script src="../../assets/js/site.js?v=202612111649"></script>
+<script src="../../assets/js/site.js?v=202612191230"></script>
 </body>
 </html>

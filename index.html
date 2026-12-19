@@ -8,8 +8,18 @@
   <meta name="description" content="VisTectus is where tabletop worlds are built, run and played: one home for a setting and every campaign set inside it, with a single reference for the whole table.">
 
   <link rel="icon" href="/art/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="apple-touch-icon" href="/art/apple-touch-icon.png">
+  <meta property="og:description" content="VisTectus is where tabletop worlds are built, run and played: one home for a setting and every campaign set inside it, with a single reference for the whole table.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VisTectus">
+  <meta property="og:title" content="VisTectus">
+  <meta property="og:url" content="https://vistectus.com/">
+  <meta property="og:image" content="https://vistectus.com/art/backgrounds/Background%201.jpg">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="stylesheet" href="style.css?v=202612111649">
+  <link rel="stylesheet" href="style.css?v=202612191230">
 </head>
 
 <body>
@@ -43,14 +53,6 @@
   </div>
 </section>
 
-<!-- Tabs: sticky under the top bar, marked by tabs.js as the page scrolls. -->
-<nav class="tabs" aria-label="On this page">
-  <div class="tabs-inner">
-    <a href="#systems">Systems</a>
-    <a href="#about">About</a>
-  </div>
-</nav>
-
 <main id="main">
 
   <!-- ---- Systems ---------------------------------------------- -->
@@ -63,25 +65,27 @@
 
       <article class="card">
         <a class="card-art" href="dnd/index.html" aria-label="Dungeons &amp; Dragons"
-           style="--art: url('/art/Dnd%20Art%20card.jpg'); --art-bg: #000">
+           style="--art: url('/dnd/shrouded/art/Shrouded%20Card%20and%20Hero.jpeg'); --art-pos: top">
           <span class="card-badge">2 worlds</span>
         </a>
         <div class="card-body">
           <h3><a href="dnd/index.html">Dungeons &amp; Dragons</a></h3>
           <p class="meta">High fantasy</p>
           <p>Invented worlds, uncharted maps, and the parties who walk them. Every campaign begins at the edge of the known.</p>
+          <p class="card-links"><a href="dnd/shrouded/index.html">Shrouded</a> <a href="dnd/the-last-garden/index.html">The Last Garden</a></p>
         </div>
       </article>
 
       <article class="card">
         <a class="card-art" href="htr/index.html" aria-label="Hunter: The Reckoning"
-           style="--art: url('/art/Hunter%20art%20card.jpg'); --art-fit: contain; --art-bg: #000">
+           style="--art: url('/htr/brooklyn/art/Background%20HtR.jpg')">
           <span class="card-badge">1 world</span>
         </a>
         <div class="card-body">
           <h3><a href="htr/index.html">Hunter: The Reckoning</a></h3>
           <p class="meta">Modern horror</p>
           <p>Ordinary people who saw what they cannot unsee. No army, no church: only conviction and each other.</p>
+          <p class="card-links"><a href="htr/brooklyn/dead-hand/index.html">The Dead Hand</a></p>
         </div>
       </article>
 
@@ -94,6 +98,7 @@
           <h3><a href="vtda/index.html">Vampire: The Dark Ages</a></h3>
           <p class="meta">Dark medieval intrigue</p>
           <p>Blood, faith and fealty in a kingdom at the edge of the world.</p>
+          <p class="card-links"><a href="vtda/hungary-1242/crown-of-ice-and-bone/index.html">A Crown of Ice and Bone</a></p>
         </div>
       </article>
 
@@ -140,12 +145,9 @@
     <p class="links">
       <a href="host/index.html">Host a World</a>
       <a href="builders/index.html">Builders</a>
-      <a href="#">Discord</a>
-      <a href="#">GitHub</a>
     </p>
   </div>
 </footer>
 
-<script src="tabs.js?v=202612111649" defer></script>
 </body>
 </html>

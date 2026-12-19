@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&display=swap");
 
 /* ===================================================================
    VISTECTUS — site stylesheet
@@ -25,12 +25,17 @@
   /* Text */
   --ink:         #f1f0f7;   /* headings and body                   */
   --ink-soft:    #a6a1c2;   /* meta, captions, inactive nav        */
-  --ink-dim:     #726d91;   /* fine print                          */
+  --ink-dim:     #8f8aad;   /* fine print (4.5:1 or better on every surface) */
 
   /* Accent — the one colour a world is most likely to change */
   --accent:      #8b7cf6;   /* violet                              */
   --accent-soft: #6d5fd6;   /* the same hue, pushed back           */
   --accent-ink:  #0c0a17;   /* text printed on top of the accent   */
+  /* The accent when it is used AS TEXT (links, kickers) on a dark
+     surface. Defaults to the accent itself; a world whose accent is
+     too dark to read as text (dried blood, wine) sets a lighter tint
+     here so small text stays at 4.5:1 or better. */
+  --accent-text: var(--accent);
 
   /* Logo (a small copy of art/VisTectus Logo 1.jpg). Replace art/logo.png
      with your own file and every page follows. Different filename? Change this one line. Wide wordmark?
@@ -73,6 +78,13 @@ body {
 }
 
 img { max-width: 100%; display: block; }
+
+/* Read by screen readers, not shown (e.g. the h1 of a full-screen map). */
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
 
 /* Keyboard users must always be able to see what is focused. */
 :focus-visible {
@@ -156,10 +168,10 @@ img { max-width: 100%; display: block; }
    tall ones. */
 .hero {
   position: relative;
-  min-height: clamp(17rem, 44vh, 28rem);
+  min-height: clamp(10rem, 24vh, 15rem);
   margin-top: var(--bar-h);
   display: flex; align-items: flex-end;
-  padding: 3rem 1.5rem 3rem;
+  padding: 1.75rem 1.5rem 1.5rem;
   overflow: hidden;
 }
 
@@ -178,7 +190,7 @@ img { max-width: 100%; display: block; }
   content: "";
   position: absolute; inset: 0;
   background:
-    linear-gradient(to top, var(--bg) 2%, rgba(12,10,23,.72) 38%, rgba(12,10,23,.15) 100%);
+    linear-gradient(to top, var(--bg) 2%, rgba(12,10,23,.8) 45%, rgba(12,10,23,.4) 100%);
 }
 
 @keyframes drift {
@@ -195,22 +207,29 @@ img { max-width: 100%; display: block; }
 /* Every page below the hub uses the compact hero: a title band, with
    the content starting inside the first screen. */
 .hero--compact {
-  min-height: clamp(11rem, 26vh, 17rem);
-  padding: 2.25rem 1.5rem 2rem;
+  min-height: clamp(6.5rem, 14vh, 9.5rem);
+  padding: 1.25rem 1.5rem 1.1rem;
 }
-.hero--compact h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); margin-bottom: .6rem; }
-.hero--compact .lede { margin-bottom: 1rem; }
+.hero--compact h1 { font-size: clamp(1.7rem, 3.6vw, 2.5rem); margin-bottom: .35rem; }
+.hero--compact .kicker { margin-bottom: .45rem; }
+.hero--compact .lede { font-size: 1rem; margin-bottom: 0; }
 
 .kicker {
   font-family: var(--font-mono);
-  font-size: .72rem; letter-spacing: .22em; text-transform: uppercase;
-  color: var(--accent);
-  margin: 0 0 .9rem;
+  font-size: .75rem; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--accent-text);
+  margin: 0 0 .7rem;
+}
+/* Over key art the kicker gets a soft shadow so it never sinks into
+   a busy picture. */
+.hero .kicker {
+  color: color-mix(in srgb, var(--accent-text) 72%, #fff);
+  text-shadow: 0 1px 2px rgba(0,0,0,.9), 0 0 14px rgba(0,0,0,.75);
 }
 
 .hero h1 {
   font-family: var(--font-display);
-  font-size: clamp(2.6rem, 7vw, 5rem);
+  font-size: clamp(2.3rem, 5.5vw, 3.8rem);
   font-weight: 700; line-height: .98;
   text-transform: uppercase; letter-spacing: .01em;
   margin: 0 0 1rem;
@@ -219,9 +238,10 @@ img { max-width: 100%; display: block; }
 
 .lede {
   max-width: var(--prose);
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   color: #d7dce4;
-  margin: 0 0 1.8rem;
+  margin: 0 0 1.1rem;
+  text-shadow: 0 1px 2px rgba(0,0,0,.6);
 }
 
 /* ---- Buttons ------------------------------------------------------ */
@@ -232,7 +252,7 @@ img { max-width: 100%; display: block; }
   font-size: .78rem; font-weight: 700;
   text-transform: uppercase; letter-spacing: .14em;
   text-decoration: none;
-  padding: .85rem 1.7rem;
+  padding: .75rem 1.5rem;
   border-radius: var(--radius);
   background: var(--accent); color: var(--accent-ink);
   border: 1px solid var(--accent);
@@ -245,7 +265,7 @@ img { max-width: 100%; display: block; }
   background: transparent; color: var(--ink);
   border-color: #3a4354;
 }
-.btn--ghost:hover { border-color: var(--accent); color: var(--accent); }
+.btn--ghost:hover { border-color: var(--accent); color: var(--accent-text); }
 
 /* ---- Rows ---------------------------------------------------------
    A row is one band of content: a heading, then cards or prose. */
@@ -257,6 +277,9 @@ img { max-width: 100%; display: block; }
 }
 
 .row + .row { padding-top: 1rem; }
+/* The first row sits close under the hero or tabs, so its cards start
+   inside the first screen. */
+main > .row:first-child { padding-top: 1.75rem; }
 
 .row-head {
   display: flex; align-items: baseline; gap: 1rem;
@@ -279,7 +302,7 @@ h2 {
   text-transform: uppercase; letter-spacing: .1em;
   color: var(--ink-soft); text-decoration: none;
 }
-.row-link:hover { color: var(--accent); }
+.row-link:hover { color: var(--accent-text); }
 
 /* ---- Cards --------------------------------------------------------
    Art-forward tiles. Set each card's picture with an inline
@@ -325,9 +348,9 @@ h2 {
 
 /* Small label sitting on the artwork, e.g. "3 worlds". */
 .card-badge {
-  position: absolute; left: .75rem; bottom: .75rem;
+  position: absolute; right: .75rem; top: .75rem;
   font-family: var(--font-mono);
-  font-size: .65rem; letter-spacing: .12em; text-transform: uppercase;
+  font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
   background: rgba(10, 12, 17, .82); color: var(--ink);
   border: 1px solid var(--line);
   padding: .25rem .55rem;
@@ -343,10 +366,23 @@ h2 {
   margin: 0 0 .35rem;
 }
 .card-body h3 a { color: var(--ink); text-decoration: none; }
-.card-body h3 a:hover { color: var(--accent); }
+.card-body h3 a:hover { color: var(--accent-text); }
 
 .card-body p { margin: 0 0 .6rem; color: #c3cad4; font-size: .95rem; }
 .card-body p:last-child { margin-bottom: 0; }
+
+/* Shortcuts straight to a card's worlds or chronicles, so a reader can
+   skip the in-between pages. */
+.card-body .card-links {
+  display: flex; flex-wrap: wrap; gap: .35rem 1rem;
+  margin-top: .8rem; padding-top: .7rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: .75rem; letter-spacing: .08em; text-transform: uppercase;
+}
+.card-body .card-links a { color: var(--accent-text); text-decoration: none; }
+.card-body .card-links a::after { content: " \2192"; }
+.card-body .card-links a:hover { color: var(--ink); }
 
 /* ---- Entries ------------------------------------------------------
    The repeating blocks on a world page: regions, factions, people.
@@ -371,7 +407,7 @@ h2 {
 
 .meta {
   font-family: var(--font-mono);
-  font-size: .72rem; letter-spacing: .1em; text-transform: uppercase;
+  font-size: .75rem; letter-spacing: .1em; text-transform: uppercase;
   color: var(--ink-soft);
   margin: 0 0 .5rem;
 }
@@ -381,7 +417,7 @@ p { margin: 0 0 1rem; }
 
 /* ---- Links in body copy ------------------------------------------ */
 
-a { color: var(--accent); }
+a { color: var(--accent-text); }
 a:hover { color: var(--ink); }
 
 .links a {
@@ -395,12 +431,12 @@ a:hover { color: var(--ink); }
 
 .crumb {
   font-family: var(--font-mono);
-  font-size: .72rem; letter-spacing: .1em; text-transform: uppercase;
+  font-size: .75rem; letter-spacing: .1em; text-transform: uppercase;
   color: var(--ink-dim);
   margin: 0 0 1.2rem;
 }
 .crumb a { color: var(--ink-soft); text-decoration: none; }
-.crumb a:hover { color: var(--accent); }
+.crumb a:hover { color: var(--accent-text); }
 
 /* ---- Full-bleed band ----------------------------------------------
    An optional strip of artwork between rows, for atmosphere.
@@ -438,12 +474,46 @@ footer {
 /* ---- Small screens ------------------------------------------------ */
 
 @media (max-width: 720px) {
-  .topbar { gap: 1rem; padding: 0 1rem; }
-  .brand { font-size: .8rem; letter-spacing: .1em; }
-  .topnav { gap: 1.1rem; }
-  .hero { min-height: 15rem; padding: 2.5rem 1.25rem 2.25rem; }
-  .hero--compact { min-height: 10rem; padding: 1.75rem 1.25rem 1.5rem; }
-  .row { padding: 2rem 1.25rem; }
+  /* On a phone the whole menu must be visible, not hidden off the
+     right edge. The top bar stops being fixed and wraps instead: the
+     brand on one line, every section link below it. It scrolls away
+     with the page; the sticky tab bar (top: 0 here) stays in reach.
+     --bar-h is 0 so everything that offsets for a fixed bar follows. */
+  :root { --bar-h: 0px; }
+  .topbar {
+    position: relative;
+    height: auto;
+    flex-wrap: wrap;
+    gap: .35rem 1rem;
+    padding: .7rem 1rem .55rem;
+  }
+  .brand { font-size: .85rem; letter-spacing: .1em; }
+  .topnav {
+    width: 100%;
+    margin-left: 0;
+    flex-wrap: wrap;
+    gap: .15rem 1.1rem;
+    overflow: visible;
+  }
+  .topnav a { padding: .4rem 0; }
+  .topnav a.nav-cta { padding: .3rem .7rem; }
+  .crumbbar ol { padding: .55rem 1rem; }
+
+  .hero { min-height: 10rem; padding: 1.5rem 1.25rem 1.4rem; }
+  .hero--compact { min-height: 0; padding: 1.1rem 1.25rem 1rem; }
+  .hero--compact .lede { font-size: .95rem; }
+
+  /* Tabs keep scrolling sideways, but the right edge fades out so it is
+     obvious there is more to swipe to. */
+  .tabs-inner {
+    padding: 0 .5rem;
+    -webkit-mask-image: linear-gradient(to right, #000 82%, transparent);
+            mask-image: linear-gradient(to right, #000 82%, transparent);
+  }
+  .tabs-inner::after { content: ""; flex: 0 0 2.5rem; }
+  .tabs a { padding: .85rem .8rem .75rem; font-size: .74rem; }
+
+  .row { padding: 1.75rem 1.25rem; }
   .cards { grid-template-columns: 1fr; }
   .footer-inner .links { margin-left: 0; }
 }
@@ -528,7 +598,7 @@ body::after {
 .roster-card__hint {
   position: absolute; top: .6rem; right: .6rem; z-index: 1;
   font-family: var(--font-mono);
-  font-size: .62rem; letter-spacing: .12em; text-transform: uppercase;
+  font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
   background: rgba(10, 8, 18, .82); color: var(--ink);
   border: 1px solid var(--line);
   padding: .2rem .5rem; border-radius: var(--radius);
@@ -579,7 +649,7 @@ body::after {
   background: none; border: 0; cursor: pointer;
   color: var(--ink-soft); font-size: 1.7rem; line-height: 1;
 }
-.detail__close:hover { color: var(--accent); }
+.detail__close:hover { color: var(--accent-text); }
 
 .detail__head {
   display: flex; gap: 1.25rem; align-items: flex-start;
@@ -607,7 +677,7 @@ body::after {
 
 .tag {
   font-family: var(--font-mono);
-  font-size: .68rem; letter-spacing: .08em; text-transform: uppercase;
+  font-size: .72rem; letter-spacing: .08em; text-transform: uppercase;
   color: var(--ink-soft);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -616,8 +686,8 @@ body::after {
 
 .detail__section-label {
   font-family: var(--font-mono);
-  font-size: .68rem; letter-spacing: .18em; text-transform: uppercase;
-  color: var(--accent);
+  font-size: .72rem; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--accent-text);
   margin: 1.5rem 0 .6rem;
 }
 .detail__section-label:first-child { margin-top: 0; }
@@ -679,7 +749,7 @@ body::after {
   background: none; border: 0; cursor: pointer;
   color: var(--ink); font-size: 2rem; line-height: 1;
 }
-.lightbox__close:hover { color: var(--accent); }
+.lightbox__close:hover { color: var(--accent-text); }
 
 .stat-note {
   padding: .6rem .8rem;
@@ -727,7 +797,7 @@ body::after {
 }
 .empty code {
   font-family: var(--font-mono); font-size: .85em;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 @media (max-width: 720px) {
@@ -750,7 +820,7 @@ body::after {
   color: var(--ink);
 }
 .topnav a.nav-cta:hover,
-.topnav a.nav-cta[aria-current="page"] { border-color: var(--accent); color: var(--accent); }
+.topnav a.nav-cta[aria-current="page"] { border-color: var(--accent); color: var(--accent-text); }
 
 /* ---- Breadcrumbs ---------------------------------------------------
    A slim bar directly under the top bar on every page below the hub.
@@ -767,12 +837,12 @@ body::after {
   padding: .7rem 1.5rem;
   display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .55rem;
   font-family: var(--font-mono);
-  font-size: .72rem; letter-spacing: .1em; text-transform: uppercase;
+  font-size: .75rem; letter-spacing: .1em; text-transform: uppercase;
 }
 .crumbbar li { display: flex; align-items: center; gap: .55rem; color: var(--ink); }
 .crumbbar li + li::before { content: "/"; color: var(--ink-soft); opacity: .5; }
 .crumbbar a { color: var(--ink-soft); text-decoration: none; }
-.crumbbar a:hover { color: var(--accent); }
+.crumbbar a:hover { color: var(--accent-text); }
 .crumbbar + .hero { margin-top: 0; }
 
 /* ---- Tabs ----------------------------------------------------------
@@ -844,7 +914,7 @@ main [id] { scroll-margin-top: calc(var(--bar-h) + 3.75rem); }
   font-family: var(--font-display);
   font-size: 1rem; font-weight: 700;
   text-transform: uppercase; letter-spacing: .1em;
-  color: var(--accent);
+  color: var(--accent-text);
   margin: 0;
 }
 
@@ -856,7 +926,7 @@ main [id] { scroll-margin-top: calc(var(--bar-h) + 3.75rem); }
 .field { display: grid; gap: .4rem; }
 .field label {
   font-family: var(--font-mono);
-  font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
+  font-size: .75rem; letter-spacing: .12em; text-transform: uppercase;
   color: var(--ink-soft);
 }
 .field input, .field select, .field textarea {
@@ -925,7 +995,7 @@ button.btn[disabled] { opacity: .55; cursor: progress; transform: none; }
   text-transform: uppercase; letter-spacing: .1em;
   color: var(--ink-soft);
 }
-.linkbtn:hover { color: var(--accent); }
+.linkbtn:hover { color: var(--accent-text); }
 .whoami { font-family: var(--font-mono); font-size: .78rem; color: var(--ink-soft); }
 .gate-panel { max-width: 30rem; }
 [hidden] { display: none !important; }
@@ -939,14 +1009,14 @@ button.btn[disabled] { opacity: .55; cursor: progress; transform: none; }
 .roster-item.is-hidden .roster-card { opacity: .5; border-style: dashed; }
 .roster-hidden {
   align-self: flex-start;
-  font-family: var(--font-mono); font-size: .62rem; letter-spacing: .1em; text-transform: uppercase;
-  color: var(--accent); border: 1px dashed var(--accent); padding: .1rem .4rem;
+  font-family: var(--font-mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--accent-text); border: 1px dashed var(--accent); padding: .1rem .4rem;
 }
 .roster-toggle {
   align-self: flex-start; cursor: pointer;
-  font-family: var(--font-mono); font-size: .68rem; letter-spacing: .06em; text-transform: uppercase;
+  font-family: var(--font-mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase;
   padding: .3rem .6rem; background: transparent; color: var(--ink-soft); border: 1px solid var(--line);
 }
-.roster-toggle:hover { color: var(--accent); border-color: var(--accent); }
+.roster-toggle:hover { color: var(--accent-text); border-color: var(--accent); }
 .roster-signin { margin: 2rem 0 0; color: var(--ink-dim); font-size: .85rem; }
 .roster-signin a { color: var(--ink-soft); }

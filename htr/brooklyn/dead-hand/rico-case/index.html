@@ -6,13 +6,22 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>RICO Case · The Dead Hand · VisTectus</title>
+  <meta name="description" content="The investigation board for The Dead Hand on VisTectus (members only).">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/art/logo.png" type="image/png">
+<link rel="apple-touch-icon" href="/art/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VisTectus">
+<meta property="og:description" content="The investigation board for The Dead Hand on VisTectus (members only).">
+<meta property="og:title" content="RICO Case · The Dead Hand · VisTectus">
+<meta property="og:url" content="https://vistectus.com/htr/brooklyn/dead-hand/rico-case/index.html">
+<meta property="og:image" content="https://vistectus.com/htr/brooklyn/art/Background%20HtR.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=EB+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
 <!-- The board's cork-and-string look, shared with every Hunter
      chronicle's case board. -->
-<link rel="stylesheet" href="../../../assets/case-board/case-board.css?v=202612111649">
+<link rel="stylesheet" href="../../../assets/case-board/case-board.css?v=202612191230">
 </head>
 <!-- The RICO Case board. Drawn and run by the shared Hunter case board,
      htr/assets/case-board/case-board.js, which opens the case file named
@@ -63,11 +72,11 @@
       <p class="hint">Build a lead, then drag it onto the board. Drag from a card's red pin to link two leads.</p>
       <div class="type-tabs" id="typeTabs"></div>
       <div id="formStandard">
-        <input id="inpName" placeholder="Name…" maxlength="60"/>
-        <textarea id="inpNote" placeholder="Notes (optional)…" maxlength="480" rows="3"></textarea>
+        <input id="inpName" aria-label="Name" placeholder="Name…" maxlength="60"/>
+        <textarea id="inpNote" aria-label="Notes" placeholder="Notes (optional)…" maxlength="480" rows="3"></textarea>
       </div>
       <div id="formComment" style="display:none">
-        <textarea id="inpCommentText" placeholder="Write your note…" maxlength="600" rows="4"></textarea>
+        <textarea id="inpCommentText" aria-label="Note" placeholder="Write your note…" maxlength="600" rows="4"></textarea>
       </div>
       <div id="formPicker" style="display:none">
         <p class="hint" id="pickerHint" style="margin:0 0 8px"></p>
@@ -86,7 +95,7 @@
   </div>
 </div>
 <div id="modalRoot"></div>
-<input type="file" id="photoUploadInput" accept="image/*" style="display:none">
+<input type="file" id="photoUploadInput" aria-label="Upload a photo" accept="image/*" style="display:none">
 <div id="toast" class="toast" role="status" aria-live="polite" style="display:none"></div>
 <div id="loadingOverlay" class="loading-overlay" style="display:none">
   <div class="spinner"></div>
@@ -99,13 +108,13 @@
 <!-- The site's people, maps and documents, for the Person / Place /
      Document pickers, joined by those added in the workshop. Hidden
      entries are left out (archive_hidden). -->
-<script src="../assets/data/npcs.js?v=202612111649"></script>
-<script src="../assets/data/maps.js?v=202612111649"></script>
-<script src="../assets/data/documents.js?v=202612111649"></script>
+<script src="../assets/data/npcs.js?v=202612191230"></script>
+<script src="../assets/data/maps.js?v=202612191230"></script>
+<script src="../assets/data/documents.js?v=202612191230"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js" integrity="sha384-BWcjm9OdFth9TbhCxZPdm+gAOUMAzQy9nmTs12ioXdCcbVnJaPMn+fMUoQCLt60R" crossorigin="anonymous"></script>
-<script src="../../../../builders/config.js?v=202612111649"></script>
-<script src="../../../../gate.js?v=202612111649" data-chronicle="dead-hand"></script>
-<script src="../../../../content.js?v=202612111649"></script>
-<script src="../../../assets/case-board/case-board.js?v=202612111649"></script>
+<script src="../../../../builders/config.js?v=202612191230"></script>
+<script src="../../../../gate.js?v=202612191230" data-chronicle="dead-hand"></script>
+<script src="../../../../content.js?v=202612191230"></script>
+<script src="../../../assets/case-board/case-board.js?v=202612191230"></script>
 </body>
 </html>
