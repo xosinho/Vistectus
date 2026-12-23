@@ -87,7 +87,8 @@ Deno.serve(async (req) => {
 
   // Saved. The email is a copy, so a mail problem never fails the form.
   const saved = data[0];
-  const key = Deno.env.get("RESEND_API_KEY");
+  // The secret was first saved with spaces in its name; both names work.
+  const key = (Deno.env.get("RESEND_API_KEY") ?? Deno.env.get("RESEND API KEY"))?.trim();
   let status = "no mail key set";
   if (key && !saved.may_email) status = "skipped: daily email limit";
   else if (key) {
