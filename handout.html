@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>document.documentElement.classList.add("gate-pending")</script>
+  <style>html.gate-pending main { visibility: hidden !important; }</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Handout · VisTectus</title>
+  <link rel="icon" href="/art/logo.png" type="image/png">
+  <link rel="stylesheet" href="/style.css?v=202612231159">
+  <!-- =================================================================
+       A members-only handout written as a web page.
+         /handout.html?c=<chronicle>&f=assets/resources/Documents/X.html
+       The file sits in the private bucket "chronicle-files" under
+       <chronicle>/<f>. The file store hands web pages back as plain
+       text, so this page signs the member in (gate.js), reads the file
+       and shows it in a frame that cannot reach this page or the
+       member's sign-in. The links to it are made by content.js
+       (fileUrl); nobody needs to write them by hand.
+       ================================================================= -->
+  <style>
+    html, body { height: 100%; margin: 0; }
+    main.handout { height: 100vh; display: flex; flex-direction: column; }
+    .handout-frame { flex: 1; width: 100%; border: 0; background: #fff; }
+    .handout-msg { max-width: 34rem; margin: 3rem auto; padding: 0 1.5rem; }
+  </style>
+</head>
+<body>
+<main id="main" class="handout">
+  <p class="handout-msg" id="handoutMsg" role="status">Opening the handout…</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js" integrity="sha384-BWcjm9OdFth9TbhCxZPdm+gAOUMAzQy9nmTs12ioXdCcbVnJaPMn+fMUoQCLt60R" crossorigin="anonymous"></script>
+<script src="/builders/config.js?v=202612231159"></script>
+<script src="/gate.js?v=202612231159" data-chronicle-param="c"></script>
+<script src="/content.js?v=202612231159"></script>
+<script>
+(function () {
+  "use strict";
+  var q = new URLSearchParams(window.location.search);
+  var c = q.get("c") || "", f = q.get("f") || "";
+  var msg = document.getElementById("handoutMsg");
+  // Only a chronicle's own handout pages, by a plain path.
+  if (!/^[a-z0-9][a-z0-9-]{0,80}$/.test(c) || !/^assets\/resources\/[\w\-. '()\/]+\.html?$/i.test(f) || f.indexOf("..") >= 0) {
+    msg.textContent = "That handout address is not valid.";
+    document.documentElement.classList.remove("gate-pending");
+    return;
+  }
+  window.Gate.ready.then(async function (g) {
+    try {
+      var html = await window.ChronicleContent.memberText(g.db, c + "/" + f);
+      var frame = document.createElement("iframe");
+      frame.className = "handout-frame";
+      frame.title = f.split("/").pop().replace(/\.html?$/i, "").replace(/[_-]+/g, " ");
+      // Scripts in the handout may run, but it is kept apart from this
+      // site: no access to the page, its storage or the sign-in.
+      frame.setAttribute("sandbox", "allow-scripts allow-popups allow-modals");
+      frame.srcdoc = html;
+      document.title = frame.title + " · VisTectus";
+      msg.remove();
+      document.getElementById("main").appendChild(frame);
+    } catch (e) {
+      console.error(e);
+      msg.textContent = "This handout could not be opened (" + ((e && e.message) || e) + ").";
+    }
+  });
+})();
+</script>
+</body>
+</html>

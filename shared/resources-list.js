@@ -24,6 +24,12 @@
    ===================================================================== */
 (function () {
   "use strict";
+
+  /* -- a members-only file (portrait...) -> its short-lived link (content.js) -- */
+  function memberFile(p) {
+    var C = window.ChronicleContent;
+    return (C && C.fileUrl && p) ? C.fileUrl(p) : p;
+  }
   var me = document.currentScript;
   var root = document.getElementById("resources");
   if (!root) return;
@@ -73,7 +79,7 @@
       groups[cat].forEach(function (r) {
         var item = el("article", "entry");
         var h3 = el("h3");
-        var href = safeHref(r.href);
+        var href = safeHref(memberFile(r.href));
         var a = el(href ? "a" : "span", null, r.title);
         if (href) {
           a.href = href;

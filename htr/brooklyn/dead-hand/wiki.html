@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>document.documentElement.classList.add("gate-pending")</script>
+  <style>html.gate-pending main, html.gate-pending.gate-all body > *:not(.gate-box) { visibility: hidden !important; }</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wiki · The Dead Hand · VisTectus</title>
+  <meta name="description" content="Everything the cell has pieced together, as of the end of Act II. Search it, or follow the links from page to page.">
+
+  <link rel="icon" href="/art/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="apple-touch-icon" href="/art/apple-touch-icon.png">
+  <meta property="og:description" content="Everything the cell has pieced together, as of the end of Act II. Search it, or follow the links from page to page.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VisTectus">
+  <meta property="og:title" content="Wiki · The Dead Hand · VisTectus">
+  <meta property="og:url" content="https://vistectus.com/htr/brooklyn/dead-hand/wiki.html">
+  <meta property="og:image" content="https://vistectus.com/htr/brooklyn/art/Background%20HtR.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Three folders up to the hub stylesheet, one up for the world flavour. -->
+  <link rel="stylesheet" href="../../../style.css?v=202612231159">
+  <link rel="stylesheet" href="../world.css?v=202612231159">
+  <link rel="stylesheet" href="../../assets/css/wiki.css?v=202612231159">
+</head>
+
+<body data-page="wiki" data-title="Wiki"
+      data-world="brooklyn" data-world-name="Brooklyn"
+      data-chronicle="dead-hand" data-chronicle-name="The Dead Hand">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <a class="brand" href="../../../index.html"><span class="brand-mark" aria-hidden="true"></span> VisTectus</a>
+  <nav class="topnav" aria-label="Site">
+    <a href="../../../dnd/index.html">D&amp;D</a>
+    <a href="../../../htr/index.html" aria-current="true">Hunter</a>
+    <a href="../../../vtda/index.html">Vampire</a>
+    <a href="../../../index.html#about">About</a>
+    <a href="../../../host/index.html">Host a World</a>
+    <a class="nav-cta" href="../../../builders/index.html">Builders</a>
+  </nav>
+</header>
+
+<nav class="crumbbar" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="../../../index.html">VisTectus</a></li>
+    <li><a href="../../../htr/index.html">Hunter</a></li>
+    <li><a href="../../../htr/brooklyn/index.html">Brooklyn Chronicles</a></li>
+    <li><a href="../../../htr/brooklyn/dead-hand/index.html">The Dead Hand</a></li>
+    <li aria-current="page">Wiki</li>
+  </ol>
+</nav>
+
+<section class="hero hero--compact">
+  <div class="hero-inner">
+    <p class="kicker">Wiki</p>
+    <h1>The cell's notes</h1>
+    <p class="lede">Everything the cell has pieced together, as of the end of Act II. Search it, or follow the links from page to page.</p>
+  </div>
+</section>
+
+<!-- Tabs: sticky under the top bar. In-page tabs light up as the
+     reader scrolls (tabs.js); tabs to other pages carry aria-current. -->
+<nav class="tabs" aria-label="Chronicle pages">
+  <div class="tabs-inner">
+    <a href="index.html">Chronicle</a>
+    <a href="players.html">The cell</a>
+    <a href="npcs.html">People</a>
+    <a href="wiki.html" aria-current="page">Wiki</a>
+    <a href="resources.html">Resources</a>
+    <a href="login.html">Sign in</a>
+    <a href="storyteller.html">Storyteller</a>
+  </div>
+</nav>
+
+<main id="main">
+  <section class="row">
+    <!-- Drawn by htr/assets/js/wiki.js from window.HUNTER_WIKI.
+         The pages are Markdown files in private/dead-hand/wiki/ (never
+         public). After editing them run  python tools/build-wiki.py  and
+         upload private/chronicle-files/dead-hand/data/wiki.json to the
+         chronicle-files bucket, in dead-hand/data/. -->
+    <div id="wiki" class="wiki"><p class="wiki-loading">Opening the notes&hellip;</p></div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <p>&copy; 2026 VisTectus</p>
+    <p class="links">
+      <a href="../index.html">Brooklyn Chronicles</a>
+      <a href="../../../index.html">Back to the hub</a>
+    </p>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js" integrity="sha384-BWcjm9OdFth9TbhCxZPdm+gAOUMAzQy9nmTs12ioXdCcbVnJaPMn+fMUoQCLt60R" crossorigin="anonymous"></script>
+<script src="../../../builders/config.js?v=202612231159"></script>
+<script src="../../../gate.js?v=202612231159" data-chronicle="dead-hand" data-files="wiki"></script>
+<script src="../../../content.js?v=202612231159"></script>
+<!-- Members only (default): gate.js reads wiki.json from the private
+     bucket (data-files="wiki" above). To make the wiki public instead:
+     run  python tools/build-wiki.py --public , add
+       <script src="assets/data/wiki.js?v=..."></script>
+     just above wiki.js below, and drop the gate head lines and the
+     gate.js data-files attribute if the whole page should be open. -->
+<script src="../../assets/js/wiki.js?v=202612231159"></script>
+<script>HunterWiki.render("wiki");</script>
+<script src="../../assets/js/site.js?v=202612231159"></script>
+</body>
+</html>

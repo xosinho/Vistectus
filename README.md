@@ -28,10 +28,31 @@ htr/  vtda/  dnd/                Hunter: The Reckoning, Vampire: The Dark Ages, 
     <chronicle>/                 a chronicle (D&D: a campaign) in the site's files
 builders/                        the Builder: build a world, the workshop, the file drop
 admin/                           the site admin's page and admin/sql/access.sql
-tools/                           set-version.py (cache markers, see below)
+tools/                           set-version.py (cache markers, see below), move-member-files.py
 art/                             site-wide pictures (art/README.txt: how pictures work)
 private/                         on your computer only (see above)
 ```
+
+## Members-only files (people, handouts, maps)
+
+A chronicle's people, players, handouts and maps are not in the site's
+files. They live in the private Supabase bucket `chronicle-files`
+(`admin/sql/chronicle-files.sql`), one folder per chronicle:
+
+```
+<chronicle id>/data/npcs.json, players.json, documents.json, maps.json, resources.json
+<chronicle id>/assets/img/...         portraits
+<chronicle id>/assets/resources/...   handouts, documents, maps
+<chronicle id>/workshop/...           the workshop's uploads for that chronicle
+```
+
+Pages name the lists they need on the gate tag (`data-files="npcs maps"`);
+once a member is let in, `content.js` reads them and asks for links that
+last an hour. HTML handouts open through `/handout.html`. Keep the working
+copies in `private/chronicle-files/` (never committed); to add or change
+a person or handout, edit the JSON there and upload it (and any new
+picture) to the same place in the bucket. `tools/move-member-files.py`
+moved the old public files there.
 
 ## Documentation
 

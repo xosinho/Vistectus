@@ -30,6 +30,23 @@
    ===================================================================== */
 (function(){
   "use strict";
+  /* Members-only files live in a private store. Boards keep the stable
+     path ("../assets/..." or "chronicle-files/...") and swap in a
+     short-lived link only when drawing (ChronicleContent.fileUrl). */
+  function memberFile(p){ var C = window.ChronicleContent; return (C && C.fileUrl && p) ? C.fileUrl(p) : p; }
+  function isMemberLink(u){
+    u = String(u || '');
+    return /^https:\/\/[^\/"<>\s]+\/storage\/v1\/object\/sign\/chronicle-files\/[^"<>]+\?token=[\w.\-]+$/i.test(u) ||
+      u.indexOf(window.location.origin + '/handout.html?') === 0;
+  }
+  function shownImage(src){
+    var s = safeImageSrc(src); if(!s) return '';
+    var r = memberFile(s); return (r !== s && isMemberLink(r)) ? r : s;
+  }
+  function shownDoc(h){
+    var s = safeDocHref(h); if(!s) return '';
+    var r = memberFile(s); return (r !== s && isMemberLink(r)) ? r : s;
+  }
 
   /* ================= online storage =================
      CHRONICLE groups this chronicle's case files. The page opens the
@@ -118,6 +135,7 @@
      else in a loaded file could smuggle markup or script into the page. */
   function safeImageSrc(src){
     src = String(src == null ? '' : src);
+    if(/^chronicle-files\/[\w\-.\/%]+\.(png|jpe?g|gif|webp)$/i.test(src) && src.indexOf('..') < 0) return src;
     if(/^data:image\/(png|jpe?g|gif|webp);base64,[a-z0-9+\/=\s]+$/i.test(src)) return src;
     if(/^(https?:\/\/[\w.-]+(:\d+)?)?[\w\-.\/%]+\.(png|jpe?g|gif|webp)$/i.test(src)) return src;
     return '';
@@ -650,7 +668,7 @@
         card.innerHTML = DEL_BTN +
           '<div class="card-type">' + ICONS.document + '<span>Document</span></div>' +
           '<div class="card-name">' + escapeHtml(el.name||'') + '</div>' +
-          (safeDocHref(el.href) ? '<a class="card-open" href="' + escapeHtml(safeDocHref(el.href)) + '" target="_blank" rel="noopener">Open ↗</a>' : '') +
+          (shownDoc(el.href) ? '<a class="card-open" href="' + escapeHtml(shownDoc(el.href)) + '" target="_blank" rel="noopener">Open ↗</a>' : '') +
           PIN_BTN + RESIZE_BTN;
         cardsLayer.appendChild(card);
         var openEl = card.querySelector('.card-open');
@@ -667,7 +685,7 @@
         card.style.setProperty('--tc', typed ? TYPE_META[el.type].hex : '#6b7a5a');
         card.innerHTML = DEL_BTN +
           (typed ? '<div class="card-type picked-type">' + ICONS[el.type] + '<span>' + TYPE_META[el.type].label + '</span></div>' : '') +
-          '<img class="photo-img" src="' + escapeHtml(safeImageSrc(el.src)) + '" alt="' + escapeHtml(el.caption||'Photo') + '"/>' +
+          '<img class="photo-img" src="' + escapeHtml(shownImage(el.src)) + '" alt="' + escapeHtml(el.caption||'Photo') + '"/>' +
           (el.caption ? '<div class="photo-caption">' + escapeHtml(el.caption) + '</div>' : '') +
           PIN_BTN + RESIZE_BTN;
         cardsLayer.appendChild(card);
@@ -1032,7 +1050,7 @@
       thumb.dataset.id = ph.id;
       thumb.innerHTML =
         '<div class="card-del" title="Remove from locker">✕</div>' +
-        '<img src="' + escapeHtml(safeImageSrc(ph.src)) + '" alt="' + escapeHtml(ph.caption||'Photo') + '"/>' +
+        '<img src="' + escapeHtml(shownImage(ph.src)) + '" alt="' + escapeHtml(ph.caption||'Photo') + '"/>' +
         (ph.caption ? '<div class="pt-caption">' + escapeHtml(ph.caption) + '</div>' : '');
       list.appendChild(thumb);
       thumb.querySelector('.card-del').addEventListener('pointerdown', function(e){ e.stopPropagation(); });
@@ -1120,7 +1138,7 @@
     e.preventDefault();
     var ghost = document.createElement('div');
     ghost.style.cssText = 'position:fixed;width:120px;z-index:999;opacity:0.85;pointer-events:none;border:2px solid #6b7a5a;border-radius:3px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,0.4);';
-    ghost.innerHTML = '<img src="' + escapeHtml(safeImageSrc(ph.src)) + '" style="width:100%;height:80px;object-fit:cover;display:block;">' +
+    ghost.innerHTML = '<img src="' + escapeHtml(shownImage(ph.src)) + '" style="width:100%;height:80px;object-fit:cover;display:block;">' +
       (ph.caption ? '<div style="font-family:DM Mono,monospace;font-size:9px;padding:2px 4px;background:#ece3cc;color:#555">' + escapeHtml(ph.caption) + '</div>' : '');
     document.body.appendChild(ghost);
     function place(x,y){ ghost.style.left = (x+10)+'px'; ghost.style.top = (y+10)+'px'; }
@@ -1155,12 +1173,13 @@
      checked, nothing is offered, so nothing unrevealed slips through. */
   var SITE = '../';   // this page sits one folder below the chronicle
   // Database items arrive as full links (ChronicleContent.mediaUrl).
-  function siteUrl(path){ return path ? (/^https?:\/\//i.test(path) ? path : SITE + encodeURI(path)) : ''; }
+  function siteUrl(path){ if(/^chronicle-files\//.test(path || '')) return path; return path ? (/^https?:\/\//i.test(path) ? path : SITE + encodeURI(path)) : ''; }
   function isPicture(path){ return /\.(png|jpe?g|gif|webp)$/i.test(path || ''); }
   // Documents open in a new tab: only files from the site's own folders,
   // or the site's public file store.
   function safeDocHref(h){
     h = String(h || '');
+    if(/^chronicle-files\/[\w\-.\/%]+\.(html?|pdf|png|jpe?g|gif|webp|txt|md)$/i.test(h) && h.indexOf('..') < 0) return h;
     if(/^\.\.\/assets\/[\w\-.\/%]+\.(html?|pdf|png|jpe?g|gif|webp)$/i.test(h)) return h;
     if(/^https?:\/\/[\w.-]+(:\d+)?\/storage\/v1\/object\/public\/[\w\-.\/%]+\.(html?|pdf|png|jpe?g|gif|webp|txt|md)$/i.test(h)) return h;
     return '';
@@ -1207,7 +1226,7 @@
     var items = pickerItems(type, hidden);
     var grid = items.length ? items.map(function(it, i){
       return '<button type="button" class="pick-item" data-i="' + i + '">' +
-        (it.src ? '<img src="' + escapeHtml(safeImageSrc(it.src)) + '" alt="" loading="lazy">'
+        (it.src ? '<img src="' + escapeHtml(shownImage(it.src)) + '" alt="" loading="lazy">'
                 : '<span class="pick-noimg">' + ICONS[type] + '</span>') +
         '<span class="pick-name">' + escapeHtml(it.name) + '</span>' +
         (it.sub ? '<span class="pick-sub">' + escapeHtml(it.sub) + '</span>' : '') + '</button>';

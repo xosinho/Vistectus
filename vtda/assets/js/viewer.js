@@ -13,6 +13,7 @@
    ===================================================================== */
 (function () {
   "use strict";
+  function memberFile(p) { var C = window.ChronicleContent; return (C && C.fileUrl && p) ? C.fileUrl(p) : p; }
 
   var root = document.getElementById("collection");
   if (!root) return;
@@ -33,6 +34,7 @@
   // from the database (ChronicleContent.mediaUrl) are already encoded.
   // Only web addresses and plain paths, never javascript: and the like.
   function url(path) {
+    path = memberFile(path);
     path = String(path == null ? "" : path).trim();
     if (/^https?:\/\//i.test(path)) return path;
     if (/^[a-z][a-z0-9+.-]*:/i.test(path)) return "";

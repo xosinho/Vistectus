@@ -45,6 +45,8 @@ key is not: never put it in any file in this repository.
    4. `builders/sql/world-builder.sql` (it builds on the others)
    5. `builders/sql/file-drop.sql` (the dashboard's file drop; it ends by
       showing that its folder is private)
+   6. `admin/sql/chronicle-files.sql` (the private bucket for members-only
+      people, handouts and maps; see the main README)
 2. **Make yourself the site admin** (once), in the SQL Editor:
    `insert into public.site_admins (email) values ('you@example.com');`
    with your own email in place of the example.

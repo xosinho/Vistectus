@@ -15,6 +15,7 @@
    ===================================================================== */
 (function () {
   "use strict";
+  function memberFile(p) { var C = window.ChronicleContent; return (C && C.fileUrl && p) ? C.fileUrl(p) : p; }
 
   var root = document.getElementById("collection");
   if (!root) return;
@@ -34,7 +35,7 @@
   }
   // File names may contain spaces; keep them working as addresses.
   // Links from the database (ChronicleContent.mediaUrl) are already encoded.
-  function url(path) { return /^https?:\/\//i.test(path || "") ? path : encodeURI(path); }
+  function url(path) { path = memberFile(path); return /^https?:\/\//i.test(path || "") ? path : encodeURI(path); }
   function ext(path) { var m = /\.([a-z0-9]+)(?:[?#].*)?$/i.exec(path || ""); return m ? m[1].toLowerCase() : ""; }
   function isImage(path) { return /^(jpe?g|png|gif|webp|avif)$/.test(ext(path)); }
 

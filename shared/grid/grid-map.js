@@ -107,6 +107,10 @@
     if (/^https:\/\//i.test(p)) return p;
     if (/^[a-z][a-z0-9+.-]*:/i.test(p) || p.charAt(0) === "/" || p.indexOf("..") >= 0 || p.indexOf("\\") >= 0) return "";
     if (!/\.(jpe?g|png|webp|gif)$/i.test(p)) return "";
+    // Members-only pictures come from the private store as short-lived links.
+    var C = window.ChronicleContent;
+    if (C && C.fileUrl) { var r = C.fileUrl(p); if (r !== p && /^https:\/\//i.test(r)) return r; }
+    if (/^chronicle-files\//.test(p)) return "";
     return SITE + encodeURI(p);
   }
   function current() { for (var i = 0; i < S.maps.length; i++) if (S.maps[i].id === S.cur) return S.maps[i]; return null; }

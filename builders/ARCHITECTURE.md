@@ -30,7 +30,7 @@ hold.
 | `worlds (id, game, name, tagline, overview, card_image, hero_image, options, status, review_note, static_path, created_by)` | every world; `static_path` set for the four file worlds; `status` draft → pending → approved / rejected |
 | `world_factions (id, world, name, chip, epithet, goals[], figures[{name,note}], prose, image, sort)` | a world's factions, in the faction-page format |
 | `chronicles` (+ `status, tagline, premise, card_image, created_by`) | every chronicle/campaign; new ones are draft → pending → approved |
-| `chronicle_items (id, chronicle, kind, data, sort)` | content added on the site; `kind` = `player`, `npc`, `document`, `map`, `resource`; `data` has the same fields as the matching data file entry (pictures and files as `world-media` paths) |
+| `chronicle_items (id, chronicle, kind, data, sort)` | content added on the site; `kind` = `player`, `npc`, `document`, `map`, `resource`; `data` has the same fields as the matching data file entry (pictures and files as `world-media` paths, or `chronicle-files/<chronicle>/workshop/...` for uploads made since the private bucket, see the main README) |
 | storage bucket `world-media` (public) | pictures and files, under `<world>/...` or `<world>/<chronicle>/...` |
 
 `options` (world): `{"creeds": [...]}` (Hunter), `{"clans": [...]}`

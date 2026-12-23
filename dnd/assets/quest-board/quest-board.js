@@ -29,6 +29,23 @@
    ===================================================================== */
 (function(){
   "use strict";
+  /* Members-only files live in a private store. Boards keep the stable
+     path ("../assets/..." or "chronicle-files/...") and swap in a
+     short-lived link only when drawing (ChronicleContent.fileUrl). */
+  function memberFile(p){ var C = window.ChronicleContent; return (C && C.fileUrl && p) ? C.fileUrl(p) : p; }
+  function isMemberLink(u){
+    u = String(u || '');
+    return /^https:\/\/[^\/"<>\s]+\/storage\/v1\/object\/sign\/chronicle-files\/[^"<>]+\?token=[\w.\-]+$/i.test(u) ||
+      u.indexOf(window.location.origin + '/handout.html?') === 0;
+  }
+  function shownImage(src){
+    var s = safeImageSrc(src); if(!s) return '';
+    var r = memberFile(s); return (r !== s && isMemberLink(r)) ? r : s;
+  }
+  function shownDoc(h){
+    var s = safeDocHref(h); if(!s) return '';
+    var r = memberFile(s); return (r !== s && isMemberLink(r)) ? r : s;
+  }
 
   /* ================= the campaign ================= */
   var CHRONICLE = (document.body.getAttribute('data-campaign') || '').trim();
@@ -116,6 +133,7 @@
      the page. */
   function safeImageSrc(src){
     src = String(src == null ? '' : src);
+    if(/^chronicle-files\/[\w\-.\/%]+\.(png|jpe?g|gif|webp)$/i.test(src) && src.indexOf('..') < 0) return src;
     if(/^data:image\/(png|jpe?g|gif|webp);base64,[a-z0-9+\/=\s]+$/i.test(src)) return src;
     if(/^(https?:\/\/[\w.-]+(:\d{1,5})?)?[\w\-.\/%]+\.(png|jpe?g|gif|webp)$/i.test(src)) return src;
     return '';
@@ -645,7 +663,7 @@
         card.style.width = num(el.w, CARD_W) + 'px';
         if(el.h) card.style.height = num(el.h, CARD_H) + 'px';
         card.style.setProperty('--tc', TYPE_META.document.hex);
-        var href = safeDocHref(el.href);
+        var href = shownDoc(el.href);
         card.innerHTML = DEL_BTN +
           '<div class="card-type">' + ICONS.document + '<span>' + TYPE_META.document.label + '</span></div>' +
           '<div class="card-name">' + escapeHtml(el.name||'') + '</div>' +
@@ -665,7 +683,7 @@
         card.style.setProperty('--tc', typed ? TYPE_META[el.type].hex : TYPE_META.photo.hex);
         card.innerHTML = DEL_BTN +
           (typed ? '<div class="card-type picked-type">' + ICONS[el.type] + '<span>' + TYPE_META[el.type].label + '</span></div>' : '') +
-          '<img class="photo-img" src="' + escapeHtml(safeImageSrc(el.src)) + '" alt="' + escapeHtml(el.caption||'Picture') + '"/>' +
+          '<img class="photo-img" src="' + escapeHtml(shownImage(el.src)) + '" alt="' + escapeHtml(el.caption||'Picture') + '"/>' +
           (el.caption ? '<div class="photo-caption">' + escapeHtml(el.caption) + '</div>' : '') +
           PIN_BTN + RESIZE_BTN;
         cardsLayer.appendChild(card);
@@ -1028,7 +1046,7 @@
       thumb.dataset.id = ph.id;
       thumb.innerHTML =
         '<div class="card-del" title="Take out of the satchel">✕</div>' +
-        '<img src="' + escapeHtml(safeImageSrc(ph.src)) + '" alt="' + escapeHtml(ph.caption||'Picture') + '"/>' +
+        '<img src="' + escapeHtml(shownImage(ph.src)) + '" alt="' + escapeHtml(ph.caption||'Picture') + '"/>' +
         (ph.caption ? '<div class="pt-caption">' + escapeHtml(ph.caption) + '</div>' : '');
       list.appendChild(thumb);
       thumb.querySelector('.card-del').addEventListener('pointerdown', function(e){ e.stopPropagation(); });
@@ -1112,7 +1130,7 @@
     e.preventDefault();
     var ghost = document.createElement('div');
     ghost.className = 'drag-ghost-photo';
-    ghost.innerHTML = '<img src="' + escapeHtml(safeImageSrc(ph.src)) + '" alt="">' +
+    ghost.innerHTML = '<img src="' + escapeHtml(shownImage(ph.src)) + '" alt="">' +
       (ph.caption ? '<div>' + escapeHtml(ph.caption) + '</div>' : '');
     document.body.appendChild(ghost);
     function place(x,y){ ghost.style.left = (x+10)+'px'; ghost.style.top = (y+10)+'px'; }
@@ -1148,6 +1166,7 @@
   // files added on the site come as whole links (already encoded).
   function siteUrl(path){
     if(!path) return '';
+    if(/^chronicle-files\//.test(String(path))) return String(path);
     path = String(path);
     return /^https?:\/\//i.test(path) ? path : SITE + encodeURI(path);
   }
@@ -1161,6 +1180,7 @@
   // folders, or from the site's own uploads.
   function safeDocHref(h){
     h = String(h || '');
+    if(/^chronicle-files\/[\w\-.\/%]+\.(html?|pdf|png|jpe?g|gif|webp|txt|md)$/i.test(h) && h.indexOf('..') < 0) return h;
     if(MEDIA && h.indexOf(MEDIA) === 0){
       var rest = h.slice(MEDIA.length);
       return /^[\w\-.\/%]+\.(html?|pdf|png|jpe?g|gif|webp|txt|md)$/i.test(rest) && rest.indexOf('..') < 0 ? h : '';
@@ -1175,7 +1195,7 @@
     if(!contentLoad){
       contentLoad = new Promise(function(resolve){
         var src;
-        try{ src = new URL('../../../content.js?v=202612111649', SCRIPT_SRC || window.location.href).href; }
+        try{ src = new URL('../../../content.js?v=202612231159', SCRIPT_SRC || window.location.href).href; }
         catch(e){ resolve(null); return; }
         var sc = document.createElement('script');
         sc.src = src;
@@ -1240,7 +1260,7 @@
     }
     var items = pickerItems(type, hidden, list);
     var grid = items.length ? items.map(function(it, i){
-      var src = safeImageSrc(it.src);
+      var src = shownImage(it.src);
       return '<button type="button" class="pick-item" data-i="' + i + '">' +
         (src ? '<img src="' + escapeHtml(src) + '" alt="" loading="lazy">'
              : '<span class="pick-noimg">' + ICONS[type] + '</span>') +

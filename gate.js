@@ -27,6 +27,14 @@
    Wording: data-unit="campaign" and data-dm-label="Dungeon Master" (D&D);
    the defaults are "chronicle" and "Storyteller".
 
+   Members-only lists: data-files="npcs players documents maps resources wiki"
+   (any of them) reads those lists from the private bucket
+   "chronicle-files" once a member is let in, before Gate.ready settles
+   (ChronicleContent.loadMemberData, in /content.js, which the page loads
+   too). A page that serves any chronicle's file (/handout.html) names
+   the address parameter holding the chronicle instead:
+   data-chronicle-param="c".
+
    Scripts that need to know who is looking wait for it:
      Gate.ready.then(function (g) { g.role; g.session; g.email; })
    (role: "player" or "storyteller"; Gate.ready never settles for
@@ -40,6 +48,14 @@
 
   var me = document.currentScript;
   var CHRONICLE = me && me.getAttribute("data-chronicle");
+  var PARAM = me && me.getAttribute("data-chronicle-param");
+  if (!CHRONICLE && PARAM) {
+    var fromUrl = new URLSearchParams(window.location.search).get(PARAM) || "";
+    CHRONICLE = /^[a-z0-9][a-z0-9-]{0,80}$/.test(fromUrl) ? fromUrl : "";
+  }
+  var FILES = ((me && me.getAttribute("data-files")) || "").split(/\s+/).filter(function (n) {
+    return /^(npcs|players|documents|maps|resources|wiki)$/.test(n);
+  });
   var WORLD = me && me.getAttribute("data-world");
   var NEED = (me && me.getAttribute("data-need")) || "member";
   var UNIT = (me && me.getAttribute("data-unit")) || "chronicle";
@@ -154,6 +170,13 @@
       if (!role) return refused(db, session, "This account is not part of " + where + ". If it should be, ask your " + DM + " to add this email.");
       if (NEED === "storyteller" && role !== "storyteller") return refused(db, session, "This page is for the " + DM + ".");
       Gate.role = role; Gate.session = session; Gate.email = session.user && session.user.email;
+      if (FILES.length && CHRONICLE) {
+        // content.js is loaded after this script: let the page finish parsing first.
+        if (!window.ChronicleContent && document.readyState === "loading")
+          await new Promise(function (r) { document.addEventListener("DOMContentLoaded", r, { once: true }); });
+        if (!window.ChronicleContent || !window.ChronicleContent.loadMemberData) throw new Error("content.js is not loaded");
+        await window.ChronicleContent.loadMemberData(db, CHRONICLE, FILES);
+      }
       root.classList.remove("gate-pending", "gate-all");
       if (box) { box.remove(); box = null; }
       db.auth.onAuthStateChange(function (event) { if (event === "SIGNED_OUT") window.location.reload(); });

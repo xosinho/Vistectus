@@ -17,6 +17,12 @@
 (function () {
   "use strict";
 
+  /* -- a members-only file (portrait...) -> its short-lived link (content.js) -- */
+  function memberFile(p) {
+    var C = window.ChronicleContent;
+    return (C && C.fileUrl && p) ? C.fileUrl(p) : p;
+  }
+
   /* -- tiny helper: escape text so names/descriptions can't break markup -- */
   function esc(s) {
     return String(s == null ? "" : s)
@@ -53,7 +59,7 @@
 
   /* --------------------------------------------------------- build a card */
   function cardHtml(entry, i) {
-    var portrait = safeUrl(entry.portrait) || PLACEHOLDER;
+    var portrait = safeUrl(memberFile(entry.portrait)) || PLACEHOLDER;
     return (
       '<button class="roster-card" data-index="' + i + '" aria-haspopup="dialog">' +
         '<span class="roster-card__hint">View</span>' +
@@ -81,7 +87,7 @@
 
   /* ------------------------------------------------ build the detail markup */
   function detailHtml(entry, opts) {
-    var portrait = safeUrl(entry.portrait) || PLACEHOLDER;
+    var portrait = safeUrl(memberFile(entry.portrait)) || PLACEHOLDER;
     var meta = (entry.meta || []).map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join("");
     // A real portrait opens full size when clicked; the placeholder does not.
     var zoomable = portrait !== PLACEHOLDER;
