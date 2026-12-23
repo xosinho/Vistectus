@@ -25,7 +25,7 @@
   function setup() {
     return '<section class="xp-panel"><details><summary><strong>One-time setup in Supabase</strong> (done once; here for reference)</summary>' +
       '<ol class="admin-steps">' +
-        "<li><strong>SQL Editor</strong>: run <code>admin/sql/access.sql</code>, then <code>vtda/hungary-1242/crown-of-ice-and-bone/assets/sql/setup.sql</code>, <code>dnd/sql/setup.sql</code> <code>builders/sql/world-builder.sql</code> and <code>builders/sql/file-drop.sql</code>.</li>" +
+        "<li><strong>SQL Editor</strong>: run <code>admin/sql/access.sql</code>, then <code>vtda/hungary-1242/crown-of-ice-and-bone/assets/sql/setup.sql</code>, <code>dnd/sql/setup.sql</code> <code>builders/sql/world-builder.sql</code>, <code>builders/sql/file-drop.sql</code> and <code>host/sql/host-pitches.sql</code>.</li>" +
         "<li><strong>Authentication → Hooks</strong>: add a <em>Before User Created</em> hook of type Postgres, function <code>public.hook_before_user_created</code>. This is what lets only the emails added here create an account.</li>" +
         "<li><strong>Authentication → Sign In / Providers</strong>: turn <em>Allow new users to sign up</em> on (the hook above decides who actually may).</li>" +
         "<li><strong>Authentication → URL Configuration → Redirect URLs</strong>: <code>https://vistectus.com/**</code>, so sign-in links can come back to any page.</li>" +
@@ -105,6 +105,24 @@
       '<button class="btn" type="submit">Add builder</button></form><p class="sheet-status" id="builderMsg" role="status"></p></section>';
   }
 
+  // What people sent with the Host a World form (host/sql/host-pitches.sql).
+  async function pitches(db) {
+    var r = await db.from("host_pitches").select("id,created_at,name,email,world,system,stage,pitch,links,email_status").order("created_at", { ascending: false }).limit(100);
+    var h = '<section class="xp-panel" id="pitches"><h2>Host a World pitches</h2>';
+    if (r.error) return h + '<p class="sheet-notice">This list needs <code>host/sql/host-pitches.sql</code>: ' + esc(errText(r.error)) + "</p></section>";
+    var list = r.data || [];
+    if (!list.length) return h + '<p class="empty-line">Nothing has been sent yet.</p></section>';
+    h += '<table class="xp-table"><thead><tr><th>World</th><th>From</th><th></th></tr></thead><tbody>' + list.map(function (p) {
+      return "<tr><td><strong>" + esc(p.world) + '</strong><span class="note">' + esc(p.system) + (p.stage ? " · " + esc(p.stage) : "") + "</span>" +
+        '<p style="white-space:pre-wrap;overflow-wrap:anywhere">' + esc(p.pitch) + "</p>" +
+        (p.links ? '<span class="note" style="overflow-wrap:anywhere">Material: ' + esc(p.links) + "</span>" : "") + "</td>" +
+        "<td>" + esc(p.name) + '<br><a href="mailto:' + encodeURIComponent(p.email) + '">' + esc(p.email) + "</a>" +
+        '<span class="note">' + esc(String(p.created_at || "").slice(0, 10)) + " · email " + esc(p.email_status) + "</span></td>" +
+        '<td class="acts"><button type="button" class="btn btn--ghost" data-unpitch="' + esc(p.id) + '" data-label="' + esc(p.world) + '">Delete</button></td></tr>';
+    }).join("") + "</tbody></table>";
+    return h + '<p class="sheet-status" id="pitchMsg" role="status"></p></section>';
+  }
+
   async function draw(gate) {
     var db = gate.db;
     var r = await db.from("chronicles").select("*").order("name", { ascending: true });
@@ -114,7 +132,7 @@
     }
     var h = '<div class="sheet-bar"><span class="sheet-status">Signed in as ' + esc(gate.email) + ' · site admin</span><span class="spacer"></span>' +
       '<button type="button" class="btn btn--ghost" id="adminOut">Sign out</button></div>' + setup() +
-      (await reviews(db)) + (await changed(db)) + (await builders(db));
+      (await pitches(db)) + (await reviews(db)) + (await changed(db)) + (await builders(db));
     (r.data || []).forEach(function (c) {
       h += '<section class="xp-panel"><div class="chron-head"><h2>' + esc(c.name) + '</h2><span class="meta">' +
         esc(GAMES[c.game] || c.game) + " · " + esc(c.world) + "</span>" +
@@ -158,6 +176,14 @@
         b.disabled = true;
         var r = await db.rpc("admin_seen_changes", { p_world: b.getAttribute("data-world"), p_chronicle: b.getAttribute("data-chronicle") || null });
         if (r.error) { b.disabled = false; document.getElementById("changedMsg").textContent = "Not done: " + errText(r.error); return; }
+        draw(gate);
+      });
+    });
+    root.querySelectorAll("[data-unpitch]").forEach(function (b) {
+      b.addEventListener("click", async function () {
+        if (!window.confirm("Delete the pitch for " + b.getAttribute("data-label") + "? This cannot be undone.")) return;
+        var r = await db.from("host_pitches").delete().eq("id", b.getAttribute("data-unpitch"));
+        if (r.error) { document.getElementById("pitchMsg").textContent = "Not deleted: " + errText(r.error); return; }
         draw(gate);
       });
     });

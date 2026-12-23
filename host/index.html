@@ -18,7 +18,7 @@
   <meta property="og:url" content="https://vistectus.com/host/index.html">
   <meta property="og:image" content="https://vistectus.com/art/backgrounds/Background%201.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="../style.css?v=202612231159">
+  <link rel="stylesheet" href="../style.css?v=202612231611">
 </head>
 
 <body>
@@ -82,27 +82,25 @@
   <section class="row" id="apply">
     <div class="row-head"><h2>Your world</h2></div>
 
-    <!-- Static hosting cannot receive a form, so this posts to a form
-         service. Set FORM_ENDPOINT in the script at the foot of the page
-         to your endpoint (Formspree, Getform, Web3Forms and similar all
-         accept an ordinary POST). Until it is set the form says so,
-         rather than appearing to send and losing the message. -->
+    <!-- Posts to the host-pitch function in Supabase, which saves the
+         pitch for the site's admins and emails them a copy. See
+         supabase/functions/host-pitch and host/sql/host-pitches.sql. -->
     <form class="form" id="host-form" novalidate>
 
       <div class="field-row">
         <div class="field">
           <label for="f-name">Your name</label>
-          <input id="f-name" name="name" type="text" autocomplete="name" required>
+          <input id="f-name" name="name" type="text" autocomplete="name" maxlength="120" required>
         </div>
         <div class="field">
           <label for="f-email">Email</label>
-          <input id="f-email" name="email" type="email" autocomplete="email" required>
+          <input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" required>
         </div>
       </div>
 
       <div class="field">
         <label for="f-world">World name</label>
-        <input id="f-world" name="world" type="text" required>
+        <input id="f-world" name="world" type="text" maxlength="160" required>
       </div>
 
       <div class="field-row">
@@ -129,18 +127,18 @@
 
       <div class="field" id="other-wrap" hidden>
         <label for="f-other">Which system?</label>
-        <input id="f-other" name="system_other" type="text">
+        <input id="f-other" name="system_other" type="text" maxlength="120">
       </div>
 
       <div class="field">
         <label for="f-pitch">Tell us about it</label>
-        <textarea id="f-pitch" name="pitch" required></textarea>
+        <textarea id="f-pitch" name="pitch" maxlength="5000" required></textarea>
         <p class="hint">The premise, the tone, and what makes it yours. A few lines is plenty.</p>
       </div>
 
       <div class="field">
         <label for="f-links">Where does the material live now? <span class="hint">(optional)</span></label>
-        <input id="f-links" name="links" type="url" placeholder="https://">
+        <input id="f-links" name="links" type="url" maxlength="500" placeholder="https://">
       </div>
 
       <!-- Honeypot: left empty by people, filled by bots. -->
@@ -171,10 +169,8 @@
 (function () {
   "use strict";
 
-  /* ---- the one setting -------------------------------------------
-     Paste your form service endpoint here, e.g.
-       var FORM_ENDPOINT = "https://formspree.io/f/xxxxxxxx";            */
-  var FORM_ENDPOINT = "";
+  // Public address of the function; it holds no key.
+  var FORM_ENDPOINT = "https://yodxdjdhdtadvuhroftu.supabase.co/functions/v1/host-pitch";
 
   var form   = document.getElementById("host-form");
   var status = document.getElementById("host-status");
@@ -203,12 +199,6 @@
       return;
     }
 
-    if (!FORM_ENDPOINT) {
-      say("error", "This form is not connected yet, so nothing has been sent. " +
-                   "Your text is still here if you want to copy it.");
-      return;
-    }
-
     button.disabled = true;
     say("ok", "Sending…");
 
@@ -217,6 +207,10 @@
       body: new FormData(form),
       headers: { "Accept": "application/json" }
     }).then(function (res) {
+      if (res.status === 429) {
+        say("error", "Too many messages have come in for now. Please try again later; your text is still here.");
+        return;
+      }
       if (!res.ok) throw new Error(res.status);
       form.reset();
       other.hidden = true;
