@@ -4,7 +4,7 @@
 -- Run after admin/sql/access.sql (it uses is_admin()). Safe to run again.
 -- The form on host/index.html posts to the host-pitch Edge Function
 -- (supabase/functions/host-pitch), which checks the message, saves it
--- here with save_host_pitch(), and emails the site's admin a copy.
+-- here with save_host_pitch(), and emails a copy to the PITCH_TO address.
 -- Visitors cannot reach this table: only site admins read or delete.
 -- =====================================================================
 

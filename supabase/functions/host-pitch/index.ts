@@ -1,11 +1,12 @@
 // Host a World: receives the public form, saves the pitch, emails a copy.
 // Public on purpose (deployed with verify_jwt off), so everything is checked
-// here. The only secret to set is RESEND_API_KEY, under Edge Functions ->
-// Secrets. Without it, pitches are still saved and no email goes out.
+// here. Two secrets, under Edge Functions -> Secrets: RESEND_API_KEY, and
+// PITCH_TO, the address that receives the copies (kept out of this public
+// file). Without them, pitches are still saved and no email goes out.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const ORIGINS = ["https://vistectus.com", "https://www.vistectus.com"];
-const MAIL = "admin@vistectus.com";
+const FROM = "VisTectus <admin@vistectus.com>";  // sends only: it has no inbox
 const MAX_BYTES = 64 * 1024;
 
 const db = createClient(
@@ -89,15 +90,16 @@ Deno.serve(async (req) => {
   const saved = data[0];
   // The secret was first saved with spaces in its name; both names work.
   const key = (Deno.env.get("RESEND_API_KEY") ?? Deno.env.get("RESEND API KEY"))?.trim();
-  let status = "no mail key set";
-  if (key && !saved.may_email) status = "skipped: daily email limit";
-  else if (key) {
+  const to = Deno.env.get("PITCH_TO")?.trim();
+  let status = !key ? "no mail key set" : "no recipient set";
+  if (key && to && !saved.may_email) status = "skipped: daily email limit";
+  else if (key && to) {
     try {
       const res = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: { "Authorization": `Bearer ${key}`, "Content-Type": "application/json" },
         body: JSON.stringify({
-          from: `VisTectus <${MAIL}>`, to: [MAIL], reply_to: p.email,
+          from: FROM, to: [to], reply_to: p.email,
           subject: `Host a World: ${p.world}`,
           text: `${p.name} <${p.email}> sent a world.\n\nWorld: ${p.world}\nSystem: ${p.system}\n` +
             `Stage: ${p.stage || "-"}\nMaterial: ${p.links || "-"}\n\n${p.pitch}\n\n` +
